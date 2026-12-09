@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: roadcast
+      POSTGRES_USER: roadcast
+      POSTGRES_PASSWORD: roadcast
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - roadcast_data:/var/lib/postgresql/data
+
+volumes:
+  roadcast_data:

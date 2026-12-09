@@ -1,11 +1,20 @@
 # RoadCast
 
-RoadCast is a travel reliability dashboard for Minneapolis–Saint Paul. Explore six road corridors on an interactive congestion map, compare hourly travel times and delay buffers, and save commutes with a preferred departure time. The dashboard uses simulated 2024 traffic from the original RoadCast data science project.
+RoadCast helps Twin Cities commuters compare travel times across six corridors. It combines an interactive congestion map with hourly travel estimates and a browser-specific list of saved commutes.
 
-| Deployment | Address |
+## Try the live demo
+
+| Resource | Link |
 | --- | --- |
-| Dashboard | [Open RoadCast](https://roadcast-dashboard.vercel.app) |
-| API health | [Render health check](https://roadcast-api-wbx4.onrender.com/api/health) |
+| Vercel dashboard | [Open RoadCast](https://roadcast-dashboard.vercel.app) |
+| FastAPI reference | [OpenAPI specification](https://roadcast-api-wbx4.onrender.com/openapi.json) |
+| Render API | [Health check](https://roadcast-api-wbx4.onrender.com/api/health) |
+
+- Select a corridor on the map or in the sidebar to see its travel-time profile.
+- Compare the average travel time and the buffer to the 95th percentile across 24 hours. The chart highlights the hour with the lowest combined time.
+- Save a departure hour and an optional note. Edit or delete saved commutes from the same browser.
+
+The dashboard uses simulated 2024 Twin Cities traffic. The first API request after an idle period may take longer on Render’s free tier.
 
 ## Architecture
 
@@ -19,6 +28,13 @@ RoadCast is a travel reliability dashboard for Minneapolis–Saint Paul. Explore
 See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the metric definitions, snapshot regeneration, and deployment instructions for Neon, Render, and Vercel.
 
 ## Run locally
+
+Clone the full-stack branch.
+
+```sh
+git clone --branch roadcast-full-stack https://github.com/sanika2506/RoadCast.git
+cd RoadCast
+```
 
 Use **Python 3.11**, **Node.js 22.12+ or 24**, and **PostgreSQL**. From the repository root, start the development database with `docker compose up -d db`. If you already have PostgreSQL, create a database and put its connection string in `backend/.env` instead.
 
@@ -62,11 +78,11 @@ Saved-commute requests require an `X-Commute-Key` header with 64 lowercase hexad
 
 ## Verify the backend
 
-Run from `backend/` using Python 3.11. Use a scratch PostgreSQL database for the integration tests.
+Run from `backend/` using Python 3.11. Use a scratch PostgreSQL database for the integration tests. With the included Docker Compose database, run `docker compose exec db createdb -U roadcast roadcast_test` once from the repository root.
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-$env:TEST_DATABASE_URL = 'postgresql://user:password@localhost:5432/roadcast_test'
+$env:TEST_DATABASE_URL = 'postgresql://roadcast:roadcast@localhost:5432/roadcast_test'
 .venv\Scripts\python.exe -m pytest -q
 ```
 

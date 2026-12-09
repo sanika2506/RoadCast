@@ -22,8 +22,9 @@ The dashboard uses simulated 2024 Twin Cities traffic. The first API request aft
 | --- | --- |
 | `frontend/` | React, TypeScript, Tailwind CSS, Leaflet, Recharts, and Lucide icons. Built with Vite. |
 | `backend/` | Python 3.11, FastAPI, Pydantic, SQLAlchemy, and PostgreSQL. Includes the data snapshot and seed command. |
-| `notebooks/`, `VSEC_DS PROJECT/` | Original notebook, application, and research data. |
 | `src/` | Simulator used to reproduce the dashboard traffic data. |
+
+The original coursework and notebook are available in the [research archive on `main`](https://github.com/sanika2506/RoadCast/tree/main#research-archive).
 
 See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the metric definitions, snapshot regeneration, and deployment instructions for Neon, Render, and Vercel.
 

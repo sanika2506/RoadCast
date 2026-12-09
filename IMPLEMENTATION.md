@@ -4,7 +4,7 @@ RoadCast serves a year of simulated Twin Cities traffic as daily corridor profil
 
 ## Traffic data and calculations
 
-The archived VSEC project uses the UCI Metro Interstate Traffic Volume CSV. Its single westbound I-94 sensor supplies vehicle counts and weather, with no speed or trip-duration measurements. RoadCast uses the existing simulated speed telemetry for the six-corridor travel-time dashboard. [UCI dataset](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume)
+The [archived VSEC project](https://github.com/sanika2506/RoadCast/tree/main#research-archive) uses the UCI Metro Interstate Traffic Volume CSV. Its single westbound I-94 sensor supplies vehicle counts and weather, with no speed or trip-duration measurements. RoadCast uses the existing simulated speed telemetry for the six-corridor travel-time dashboard. [UCI dataset](https://archive.ics.uci.edu/dataset/492/metro+interstate+traffic+volume)
 
 The original RoadCast simulator produced `data/raw/synthetic_traffic_raw.csv`. Its timestamps are treated as local Central Time. The dashboard aggregates the 2024 sample across weekdays and weekends for six original segment IDs. Each hour stores the arithmetic mean of distance ÷ observed speed and the extra minutes needed to reach the 95th-percentile travel time. The buffer is floored at zero. The chart marks the hour with the lowest mean plus buffer and resolves ties to the earliest hour.
 

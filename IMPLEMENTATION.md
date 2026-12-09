@@ -26,6 +26,8 @@ The browser creates a random 256-bit key in local storage and passes it as `X-Co
 
 ## Deploy on the free tiers
 
+The live dashboard is built from `frontend/` on the `roadcast-full-stack` branch. The Vercel project is deployed with the CLI, and the Render Blueprint tracks that branch for backend changes.
+
 1. Create a Neon project and copy a PostgreSQL connection string with TLS enabled, typically `sslmode=require`. A pooled URL is suitable for the API. Keep this value in Render's environment settings. [Neon connection guide](https://neon.com/docs/connect/connect-from-any-app)
 2. Connect the repository to Render as a Blueprint using the root `render.yaml`. Enter the connection string as `DATABASE_URL` and the eventual Vercel origin as `CORS_ORIGINS`. If the Vercel domain is pending, set the precise origin once assigned. The free Python web service installs the backend, seeds PostgreSQL on startup, and checks `/api/health`. [Render Blueprint reference](https://render.com/docs/blueprint-spec)
 3. Import the same repository into Vercel with `frontend` as the Root Directory and Vite as the framework. Set `VITE_API_URL` to the Render service origin, for example `https://<your-api>.onrender.com`, then deploy. Changes to this value require a frontend rebuild. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)

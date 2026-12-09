@@ -4,8 +4,8 @@ RoadCast is a travel reliability dashboard for Minneapolis–Saint Paul. Explore
 
 | Deployment | Address |
 | --- | --- |
-| Dashboard | `https://<your-project>.vercel.app` |
-| API health | `https://<your-api>.onrender.com/api/health` |
+| Dashboard | [Open RoadCast](https://roadcast-dashboard.vercel.app) |
+| API health | [Render health check](https://roadcast-api-wbx4.onrender.com/api/health) |
 
 ## Architecture
 

@@ -1,6 +1,61 @@
+# Python
 __pycache__/
 *.py[cod]
-*.class
-.venv/
+*$py.class
+*.so
+.Python
+env/
 venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data & Models (ignore large generated binaries, keep schemas)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+data/processed/*.db
+data/processed/*.sqlite
+models/*.joblib
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environments & IDE
 .env
+.env.*
+!.env.example
+.uv-cache/
+.venv-python/
+node_modules/
+.vercel/
+*.tsbuildinfo
+.vscode/
+.idea/
+*.sublime-workspace
+.DS_Store
+*.swp
+*.swo
+
+# Streamlit
+.streamlit/n*.class

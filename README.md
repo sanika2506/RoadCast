@@ -1,2 +1,73 @@
 # RoadCast
-Road Congestion and Travel Reliability Analytics
+
+RoadCast is a travel reliability dashboard for Minneapolis–Saint Paul. Explore six road corridors on an interactive congestion map, compare hourly travel times and delay buffers, and save commutes with a preferred departure time. The dashboard uses simulated 2024 traffic from the original RoadCast data science project.
+
+| Deployment | Address |
+| --- | --- |
+| Dashboard | `https://<your-project>.vercel.app` |
+| API health | `https://<your-api>.onrender.com/api/health` |
+
+## Architecture
+
+| Directory | Purpose |
+| --- | --- |
+| `frontend/` | React, TypeScript, Tailwind CSS, Leaflet, Recharts, and Lucide icons. Built with Vite. |
+| `backend/` | Python 3.11, FastAPI, Pydantic, SQLAlchemy, and PostgreSQL. Includes the data snapshot and seed command. |
+| `notebooks/`, `VSEC_DS PROJECT/` | Original notebook, application, and research data. |
+| `src/` | Simulator used to reproduce the dashboard traffic data. |
+
+See [IMPLEMENTATION.md](IMPLEMENTATION.md) for the metric definitions, snapshot regeneration, and deployment instructions for Neon, Render, and Vercel.
+
+## Run locally
+
+Use **Python 3.11**, **Node.js 22.12+ or 24**, and **PostgreSQL**. From the repository root, start the development database with `docker compose up -d db`. If you already have PostgreSQL, create a database and put its connection string in `backend/.env` instead.
+
+In the first terminal, run the API.
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m app.seed
+.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+On macOS or Linux, use `cp .env.example .env`, `python3.11 -m venv .venv`, and `.venv/bin/python` for the remaining commands. If `.env` already exists, keep your values. FastAPI's interactive docs are at [localhost:8000/docs](http://localhost:8000/docs).
+
+In a second terminal, open the dashboard.
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173). The development API allows this frontend origin by default. Use `npm run build` to type-check and produce the frontend bundle.
+
+## API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Check whether the API process is responding. |
+| GET | `/api/corridors` | List corridor geometry, distance, reliability, and congestion. |
+| GET | `/api/corridors/{id}/analytics` | Get 24 hourly averages and delay buffers. |
+| GET | `/api/saved-routes` | List saved commutes and their corridor details. |
+| POST | `/api/saved-routes` | Save a commute. |
+| PUT | `/api/saved-routes/{id}` | Edit a saved commute. |
+| DELETE | `/api/saved-routes/{id}` | Delete a saved commute. |
+
+Saved-commute requests require an `X-Commute-Key` header with 64 lowercase hexadecimal characters. The dashboard generates and stores it automatically. POST and PUT bodies take `user_label`, `corridor_id`, `preferred_departure_hour` (0–23 in Central Time), and optional `notes`.
+
+## Verify the backend
+
+Run from `backend/` using Python 3.11. Use a scratch PostgreSQL database for the integration tests.
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+$env:TEST_DATABASE_URL = 'postgresql://user:password@localhost:5432/roadcast_test'
+.venv\Scripts\python.exe -m pytest -q
+```
+
+The seed data and basic HTTP checks also run without `TEST_DATABASE_URL`. The database integration tests are skipped when that variable is absent.
